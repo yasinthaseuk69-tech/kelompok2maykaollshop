@@ -1,0 +1,176 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - MAYKA OLLSHOP</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Georgia, serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f5f6fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-container {
+            width: 90%;
+            max-width: 430px;
+            background: white;
+            padding: 40px 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.12);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 29px;
+            font-weight: bold;
+            color: #263f7c;
+            margin-bottom: 10px;
+        }
+
+        .logo span {
+            color: #f5a000;
+        }
+
+        .login-container h2 {
+            text-align: center;
+            color: #263f7c;
+            margin: 20px 0 10px;
+        }
+
+        .deskripsi {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            color: #263f7c;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #263f7c;
+        }
+
+        .tombol-login {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #263f7c;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .tombol-login:hover {
+            background: #1b2e5c;
+        }
+
+        .kembali {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #263f7c;
+            text-decoration: none;
+        }
+
+        .pesan {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="logo">
+            <span>MAYKA</span> OLLSHOP
+        </div>
+
+        <h2>Selamat Datang!</h2>
+
+        <p class="deskripsi">
+            Silakan masuk ke akun MAYKA OLLSHOP kamu.
+        </p>
+
+        <form id="formLogin">
+
+            <label for="email">Email</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Masukkan email kamu"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Masukkan password"
+                required
+            >
+
+            <button type="submit" class="tombol-login">
+                Login
+            </button>
+
+            <p class="pesan" id="pesan"></p>
+
+        </form>
+
+        <a href="index.html" class="kembali">
+            ← Kembali ke Beranda
+        </a>
+
+    </div>
+
+    <script>
+        document.getElementById("formLogin").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let email = document.getElementById("email").value.trim();
+            let password = document.getElementById("password").value;
+
+            if (email === "" || password === "") {
+                document.getElementById("pesan").textContent =
+                    "Email dan password harus diisi.";
+                return;
+            }
+
+            document.getElementById("pesan").textContent =
+                "Tampilan login berhasil digunakan. Autentikasi akun perlu dihubungkan ke sistem backend.";
+        });
+    </script>
+
+</body>
+</html>
+```

@@ -1,0 +1,414 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang - MAYKA OLLSHOP</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        body {
+            background: #f5f6fa;
+        }
+
+        .keranjang-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .keranjang-container h1 {
+            text-align: center;
+            color: #263f7c;
+            margin-bottom: 30px;
+        }
+
+        .item-keranjang {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .info-produk {
+            flex: 1;
+        }
+
+        .info-produk h3 {
+            color: #263f7c;
+            margin: 0 0 10px;
+        }
+
+        .jumlah-produk {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .jumlah-produk button {
+            background: #263f7c;
+            color: white;
+            border: none;
+            padding: 7px 13px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .hapus-btn {
+            background: #e53935;
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .total-keranjang {
+            text-align: right;
+            margin-top: 25px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #263f7c;
+        }
+
+        .tombol-checkout {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background: #25D366;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .kembali {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #263f7c;
+            text-decoration: none;
+        }
+
+        .kosong {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        /* FORM DATA PEMBELI */
+        .form-pembeli {
+            background: white;
+            padding: 25px;
+            margin-top: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .form-pembeli h2 {
+            color: #263f7c;
+            margin-bottom: 10px;
+        }
+
+        .form-pembeli p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .form-pembeli label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+            color: #263f7c;
+        }
+
+        .form-pembeli input,
+        .form-pembeli textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        .form-pembeli input:focus,
+        .form-pembeli textarea:focus {
+            outline: none;
+            border-color: #263f7c;
+        }
+
+        .form-pembeli textarea {
+            height: 110px;
+            resize: vertical;
+        }
+
+        @media(max-width: 600px) {
+            .item-keranjang {
+                flex-wrap: wrap;
+            }
+
+            .hapus-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>MAYKA OLLSHOP</h2>
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="keranjang.html">
+            🛒 Keranjang (<span id="jumlahKeranjang">0</span>)
+        </a>
+    </nav>
+</header>
+
+<main class="keranjang-container">
+
+    <a href="index.html" class="kembali">← Lanjut Belanja</a>
+
+    <h1>Keranjang Belanja 🛒</h1>
+
+    <div id="daftarKeranjang"></div>
+
+    <div class="total-keranjang">
+        Total: <span id="totalHarga">Rp 0</span>
+    </div>
+
+    <!-- FORM DATA PEMBELI -->
+    <div class="form-pembeli">
+
+        <h2>Data Pembeli</h2>
+
+        <p>Silakan isi data berikut sebelum melakukan checkout.</p>
+
+        <label for="namaPembeli">Nama Lengkap</label>
+        <input
+            type="text"
+            id="namaPembeli"
+            placeholder="Masukkan nama lengkap"
+            required
+        >
+
+        <label for="nomorPembeli">Nomor HP / WhatsApp</label>
+        <input
+            type="tel"
+            id="nomorPembeli"
+            placeholder="Contoh: 081234567890"
+            required
+        >
+
+        <label for="alamatPembeli">Alamat Lengkap</label>
+        <textarea
+            id="alamatPembeli"
+            placeholder="Masukkan alamat lengkap pengiriman"
+            required
+        ></textarea>
+
+    </div>
+
+    <button class="tombol-checkout" onclick="checkoutWhatsApp()">
+        Checkout melalui WhatsApp
+    </button>
+
+</main>
+
+<script>
+
+    // MENGAMBIL DATA DARI PENYIMPANAN YANG SAMA DENGAN BERANDA
+    function ambilKeranjang() {
+        try {
+            let data = JSON.parse(localStorage.getItem("keranjang"));
+            return Array.isArray(data) ? data : [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+    // MENYIMPAN DATA KERANJANG
+    function simpanKeranjang(data) {
+        localStorage.setItem("keranjang", JSON.stringify(data));
+    }
+
+    // FORMAT HARGA
+    function formatRupiah(angka) {
+        return "Rp " + Number(angka).toLocaleString("id-ID");
+    }
+
+    // MENAMPILKAN PRODUK
+    function tampilkanKeranjang() {
+        let keranjang = ambilKeranjang();
+
+        let daftar = document.getElementById("daftarKeranjang");
+        let total = 0;
+        let jumlahBarang = 0;
+
+        daftar.innerHTML = "";
+
+        if (keranjang.length === 0) {
+            daftar.innerHTML = `
+                <div class="kosong">
+                    <h3>Keranjang masih kosong 🛒</h3>
+                    <p>Silakan pilih produk terlebih dahulu.</p>
+                </div>
+            `;
+        }
+
+        keranjang.forEach(function(produk, index) {
+            let harga = Number(produk.harga) || 0;
+            let jumlah = Number(produk.jumlah) || 0;
+            let subtotal = harga * jumlah;
+
+            total += subtotal;
+            jumlahBarang += jumlah;
+
+            daftar.innerHTML += `
+                <div class="item-keranjang">
+                    <div class="info-produk">
+                        <h3>${produk.nama}</h3>
+                        <p>${formatRupiah(harga)}</p>
+
+                        <div class="jumlah-produk">
+                            <button onclick="ubahJumlah(${index}, -1)">−</button>
+                            <span>${jumlah}</span>
+                            <button onclick="ubahJumlah(${index}, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <strong>${formatRupiah(subtotal)}</strong>
+
+                    <button class="hapus-btn"
+                        onclick="hapusProduk(${index})">
+                        Hapus
+                    </button>
+                </div>
+            `;
+        });
+
+        document.getElementById("jumlahKeranjang").textContent = jumlahBarang;
+        document.getElementById("totalHarga").textContent = formatRupiah(total);
+    }
+
+    // MENAMBAH ATAU MENGURANGI JUMLAH
+    function ubahJumlah(index, perubahan) {
+        let keranjang = ambilKeranjang();
+
+        if (!keranjang[index]) return;
+
+        keranjang[index].jumlah =
+            Number(keranjang[index].jumlah) + perubahan;
+
+        if (keranjang[index].jumlah <= 0) {
+            keranjang.splice(index, 1);
+        }
+
+        simpanKeranjang(keranjang);
+        tampilkanKeranjang();
+    }
+
+    // MENGHAPUS PRODUK
+    function hapusProduk(index) {
+        let keranjang = ambilKeranjang();
+
+        keranjang.splice(index, 1);
+
+        simpanKeranjang(keranjang);
+        tampilkanKeranjang();
+    }
+
+    // CHECKOUT WHATSAPP DENGAN DATA PEMBELI
+    function checkoutWhatsApp() {
+
+        let keranjang = ambilKeranjang();
+
+        if (keranjang.length === 0) {
+            alert("Keranjang masih kosong!");
+            return;
+        }
+
+        // MENGAMBIL DATA PEMBELI
+        let nama = document.getElementById("namaPembeli").value.trim();
+        let nomor = document.getElementById("nomorPembeli").value.trim();
+        let alamat = document.getElementById("alamatPembeli").value.trim();
+
+        // MEMERIKSA DATA PEMBELI
+        if (nama === "" || nomor === "" || alamat === "") {
+            alert("Silakan lengkapi nama, nomor HP, dan alamat terlebih dahulu!");
+            return;
+        }
+
+        // MEMERIKSA NOMOR HP
+        let nomorBersih = nomor.replace(/[\s\-+()]/g, "");
+
+        if (!/^\d{8,15}$/.test(nomorBersih)) {
+            alert("Masukkan nomor HP yang benar!");
+            return;
+        }
+
+        // MEMBUAT PESAN WHATSAPP
+        let pesan = "HALO ADMIN MAYKA OLLSHOP\n";
+        pesan += "Saya ingin melakukan pemesanan.\n\n";
+
+        pesan += "===== DATA PEMBELI =====\n";
+        pesan += "Nama: " + nama + "\n";
+        pesan += "Nomor HP: " + nomor + "\n";
+        pesan += "Alamat: " + alamat + "\n\n";
+
+        pesan += "===== DETAIL PESANAN =====\n";
+
+        let total = 0;
+
+        keranjang.forEach(function(produk, index) {
+
+            let subtotal =
+                Number(produk.harga) * Number(produk.jumlah);
+
+            total += subtotal;
+
+            pesan += (index + 1) + ". " + produk.nama + "\n";
+            pesan += "Jumlah: " + produk.jumlah + "\n";
+            pesan += "Harga: " + formatRupiah(subtotal) + "\n\n";
+
+        });
+
+        pesan += "========================\n";
+        pesan += "TOTAL BELANJA: " + formatRupiah(total) + "\n\n";
+        pesan += "Mohon konfirmasi pesanan saya. Terima kasih.";
+
+        // NOMOR WHATSAPP ADMIN
+        let nomorWhatsApp = "6281357219205";
+
+        let link = "https://wa.me/" + nomorWhatsApp +
+            "?text=" + encodeURIComponent(pesan);
+
+        window.open(link, "_blank");
+    }
+
+    // JALANKAN SAAT HALAMAN DIBUKA
+    tampilkanKeranjang();
+
+    // PERBARUI JIKA DATA BERUBAH DARI TAB LAIN
+    window.addEventListener("storage", function(event) {
+        if (event.key === "keranjang") {
+            tampilkanKeranjang();
+        }
+    });
+
+</script>
+
+</body>
+</html>
+```

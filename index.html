@@ -1,0 +1,294 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAYKA OLLSHOP</title>
+
+<!-- MEMANGGIL FILE CSS -->
+<link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <a href="#beranda" class="logo">
+        <span>MAYKA</span> OLLSHOP
+    </a>
+
+    <nav>
+        <a href="#beranda">Beranda</a>
+        <a href="#produk">Produk</a>
+        <a href="#kategori">Kategori</a>
+        <a href="#tentang">Tentang Kami</a>
+
+        <a href="keranjang.html" class="btn-keranjang">
+            🛒 Keranjang (<span id="jumlahKeranjang">0</span>)
+        </a>
+
+        <!-- TOMBOL LOGIN / LOGOUT -->
+        <a href="login.html" class="btn-login" id="tombolLogin">
+            Login
+        </a>
+    </nav>
+
+</header>
+
+
+<!-- BERANDA -->
+
+<section class="hero" id="beranda">
+
+    <div class="hero-content">
+
+        <h1>Selamat Datang di MAYKA OLLSHOP</h1>
+
+        <p>
+            Temukan berbagai pilihan produk fashion
+            dan kebutuhan lainnya dengan kualitas terbaik
+            serta harga yang terjangkau.
+            Belanja mudah dan nyaman bersama MAYKA OLLSHOP.
+        </p>
+
+        <a href="#produk" class="btn-belanja">
+            MULAI BELANJA
+        </a>
+
+    </div>
+
+    <div class="hero-image">
+        <img src="../image/baju.jpeg"
+             alt="Koleksi MAYKA OLLSHOP">
+    </div>
+
+</section>
+
+
+<!-- PENCARIAN -->
+
+<section class="pencarian">
+
+    <div class="search-box">
+
+        <input type="text"
+               id="cariProduk"
+               placeholder="Cari produk yang kamu inginkan...">
+
+        <button onclick="cariProduk()">Cari</button>
+
+    </div>
+
+</section>
+
+
+<!-- KATEGORI -->
+
+<section class="kategori" id="kategori">
+
+    <h2 class="judul">Kategori Produk</h2>
+
+    <p class="deskripsi">
+        Temukan produk sesuai kebutuhan kamu.
+    </p>
+
+    <div class="kategori-container">
+
+        <a href="#produk" class="kategori-card">
+            <h2>👕</h2>
+            <h3>Pakaian</h3>
+        </a>
+
+        <a href="#produk" class="kategori-card">
+            <h2>👜</h2>
+            <h3>Tas</h3>
+        </a>
+
+        <a href="#produk" class="kategori-card">
+            <h2>👟</h2>
+            <h3>Sepatu</h3>
+        </a>
+
+        <a href="#produk" class="kategori-card">
+            <h2>💍</h2>
+            <h3>Aksesoris</h3>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- PRODUK -->
+
+<section class="produk" id="produk">
+
+    <h2 class="judul">Produk Terbaru</h2>
+
+    <p class="deskripsi">
+        Pilihan produk terbaik dari MAYKA OLLSHOP.
+    </p>
+
+    <div class="produk-container">
+
+        <div class="produk-card">
+            <img src="../image/baju.jpeg" alt="Baju Fashion">
+            <h3>Baju Fashion</h3>
+            <p>Rp150.000</p>
+            <button onclick="tambahKeranjang('Baju Fashion',150000)">
+                Tambah Keranjang
+            </button>
+        </div>
+
+        <div class="produk-card">
+            <img src="../image/tas.jpeg" alt="Tas Wanita">
+            <h3>Tas Wanita</h3>
+            <p>Rp200.000</p>
+            <button onclick="tambahKeranjang('Tas Wanita',200000)">
+                Tambah Keranjang
+            </button>
+        </div>
+
+        <div class="produk-card">
+            <img src="../image/sepatu.jpeg" alt="Sepatu Fashion">
+            <h3>Sepatu Fashion</h3>
+            <p>Rp250.000</p>
+            <button onclick="tambahKeranjang('Sepatu Fashion',250000)">
+                Tambah Keranjang
+            </button>
+        </div>
+
+        <div class="produk-card">
+            <img src="../image/jam.jpeg" alt="Jam Tangan">
+            <h3>Jam Tangan</h3>
+            <p>Rp175.000</p>
+            <button onclick="tambahKeranjang('Jam Tangan',175000)">
+                Tambah Keranjang
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TENTANG KAMI -->
+
+<section class="tentang" id="tentang">
+
+    <h2 class="judul">Tentang MAYKA OLLSHOP</h2>
+
+    <p>
+        MAYKA OLLSHOP merupakan toko online yang menyediakan
+        berbagai pilihan produk berkualitas dengan harga terjangkau.
+        Kami berkomitmen memberikan kemudahan dan kenyamanan
+        dalam berbelanja kepada setiap pelanggan.
+    </p>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>MAYKA OLLSHOP</h2>
+
+    <p>Belanja Mudah, Harga Bersahabat.</p>
+
+    <p>© 2026 MAYKA OLLSHOP. All Rights Reserved.</p>
+
+</footer>
+
+
+<!-- JAVASCRIPT UTAMA -->
+
+<script src="../javascript/script.js"></script>
+
+
+<!-- TAMBAHAN: SINKRONISASI JUMLAH KERANJANG -->
+
+<script>
+
+// Memperbarui jumlah keranjang saat halaman dibuka
+
+window.addEventListener("pageshow", function() {
+
+    if (typeof updateKeranjang === "function") {
+
+        updateKeranjang();
+
+    }
+
+});
+
+
+// Memperbarui jumlah keranjang jika berubah di halaman lain
+
+window.addEventListener("storage", function(event) {
+
+    if (event.key === "keranjang") {
+
+        if (typeof updateKeranjang === "function") {
+
+            updateKeranjang();
+
+        }
+
+    }
+
+});
+
+
+// =====================================
+// TAMPILAN LOGIN DAN LOGOUT
+// =====================================
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    let tombolLogin = document.getElementById("tombolLogin");
+
+    if (!tombolLogin) {
+        return;
+    }
+
+    let statusLogin = localStorage.getItem("statusLogin");
+
+    if (statusLogin === "aktif") {
+
+        tombolLogin.textContent = "Logout";
+        tombolLogin.href = "#";
+
+        tombolLogin.addEventListener("click", function(event) {
+
+            event.preventDefault();
+
+            let konfirmasi = confirm("Apakah kamu yakin ingin Logout?");
+
+            if (konfirmasi) {
+
+                localStorage.removeItem("statusLogin");
+                localStorage.removeItem("namaPengguna");
+
+                alert("Kamu berhasil Logout.");
+
+                window.location.reload();
+
+            }
+
+        });
+
+    }
+
+});
+
+</script>
+
+
+</body>
+</html>
+```
